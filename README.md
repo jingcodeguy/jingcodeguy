@@ -1,4 +1,4 @@
-![正 Code Guy — 分享咗先算，無咩大不了，話唔定可以幫到人。](jingcodeguy-with-slogan.webp)
+![正 Code Guy（Jing Code Guy）個人檔案橫幅：閉目禪坐微笑嘅卡通人物，旁邊寫住「分享咗先算，無咩大不了，話唔定可以幫到人。」](jingcodeguy-with-slogan.webp)
 
 # 正 Code Guy
 
