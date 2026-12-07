@@ -52,7 +52,5 @@ As the years go by, I realise that my time and energy are not unlimited. So whil
 
 ---
 
-## Light / Dark Mode Test
-
 ![深色模式測試圖片 / Dark mode test image](mode-bg-_0000_dark.jpg#gh-dark-mode-only)
 ![淺色模式測試圖片 / Light mode test image](mode-bg-_0001_light.jpg#gh-light-mode-only)
