@@ -1,8 +1,6 @@
 ![正 Code Guy（Jing Code Guy）個人檔案橫幅：閉目禪坐微笑嘅卡通人物，旁邊寫住「分享咗先算，無咩大不了，話唔定可以幫到人。」](jingcodeguy-with-slogan.webp)
 
-# 正 Code Guy
-
-## 關於我
+## 關於「正 Code Guy」
 
 <!-- YEARS_UPDATED: 2026 -->
 
@@ -29,7 +27,7 @@
 
 ---
 
-## About Me
+## About JingCodeGuy
 
 - **<!-- YEARS_START -->42<!-- YEARS_END --> years** of tinkering with computers.
 - **<!-- YEARS_START -->18<!-- YEARS_END --> years** of meditation practice.
@@ -51,3 +49,10 @@ They made me rethink the way I've been keeping my ideas to myself.
 As the years go by, I realise that my time and energy are not unlimited. So while I still have the spark to create, I'd like to dust off the little tools I've built, revisit the ideas I haven't brought to life yet, and share them one by one.
 
 > **Just share it. It's no big deal. You never know—it might help someone.**
+
+---
+
+## Light / Dark Mode Test
+
+![深色模式測試圖片 / Dark mode test image](mode-bg-_0000_dark.jpg#gh-dark-mode-only)
+![淺色模式測試圖片 / Light mode test image](mode-bg-_0001_light.jpg#gh-light-mode-only)
