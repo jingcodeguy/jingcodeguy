@@ -1,0 +1,57 @@
+name: Auto Increment Years
+
+on:
+  schedule:
+    # 每年 1 月 1 日 UTC 00:00（即香港時間早上 08:00）自動執行
+    - cron: '0 0 1 1 *'
+  # 保留手動觸發按鈕，方便你隨時測試
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下載最新代碼
+        uses: actions/checkout@v4
+
+      - name: 按年份更新年資（同年重跑唔會重複加）
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import re
+
+          def update_years(content, year):
+              stamps = re.findall(r"<!-- YEARS_UPDATED: (\d{4}) -->", content)
+              if len(stamps) != 1:
+                  raise ValueError("README 必須有一個 YEARS_UPDATED 年份標記")
+              elapsed = year - int(stamps[0])
+              if elapsed < 0:
+                  raise ValueError("目前年份早於 README 最後更新年份")
+              updated, count = re.subn(
+                  r"(<!-- YEARS_START -->)(\d+)(<!-- YEARS_END -->)",
+                  lambda m: f"{m.group(1)}{int(m.group(2)) + elapsed}{m.group(3)}",
+                  content,
+              )
+              if count != 4:
+                  raise ValueError("README 必須有四個年資標記（中英文各兩個）")
+              return re.sub(r"<!-- YEARS_UPDATED: \d{4} -->",
+                            f"<!-- YEARS_UPDATED: {year} -->", updated)
+
+          readme = Path("README.md")
+          content = readme.read_text(encoding="utf-8")
+          year = datetime.now(timezone.utc).year
+          updated = update_years(content, year)
+          assert update_years(updated, year) == updated, "同年重跑不可重複增加年資"
+          readme.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: 提交並更新 README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: 自動更新年資 (+1年)" && git push)
